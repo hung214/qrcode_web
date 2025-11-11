@@ -3,42 +3,99 @@
 @section('title', 'Product List')
 
 @section('content')
-    <div class="text-center">
-        <h2>產品列表</h2>
+    <div class="container-fluid">
+        <div class="text-center mb-3">
+            <h2>產品列表</h2>
+            <a href="{{ route('product.create') }}" class="btn btn-primary">新增產品</a>
+        </div>
 
-        <a href="{{ route('product.create') }}">新增產品</a>
-
-        <table border="1" cellpadding="5" class="table table-bordered mx-auto" style="width:50%;margin-top:10px">
-            <tr>
-                <th>ID</th>
-                <th>Code</th>
-                <th>Name</th>
-                <th>Type</th>
-                {{-- <th>品項編碼</th>
-                <th>品項名稱</th>
-                <th>產品類型</th> --}}
-                {{-- <th>Date</th> --}}
-                {{-- <th>Use Times</th> --}}
-                <th>操作</th>
-            </tr>
-            @foreach ($products as $product)
-                <tr>
-                    <td>{{ $product->id }}</td>
-                    <td>{{ $product->code }}</td>
-                    <td>{{ $product->name }}</td>
-                    <td>{{ $product->type }}</td>
-                    {{-- <td>{{ $product->date }}</td>
-                    <td>{{ $product->use_times }}</td> --}}
-                    <td>
-                        <a href="{{ route('product.edit', $product) }}">編輯</a>
-                        <form action="{{ route('product.destroy', $product) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" onclick="return confirm('確定刪除?')">刪除</button>
-                        </form>
-                    </td>
-                </tr>
-            @endforeach
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Specifications</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($products as $product)
+                        <tr>
+                            <td data-label="ID">{{ $product->id }}</td>
+                            <td data-label="Code">{{ $product->code }}</td>
+                            <td data-label="Name">{{ $product->name }}</td>
+                            <td data-label="Type">{{ $product->type }}</td>
+                            <td data-label="Specifications">{{ $product->specifications }}</td>
+                            <td data-label="操作">
+                                <div class="d-flex flex-column flex-md-row gap-2">
+                                    <a href="{{ route('product.edit', $product) }}" class="btn btn-sm btn-warning">編輯</a>
+                                    <form action="{{ route('product.destroy', $product) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('確定刪除?')">刪除</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
+
+    <style>
+        @media (max-width: 768px) {
+            .table-responsive .table {
+                border: 0;
+            }
+
+            .table thead {
+                display: none;
+            }
+
+            .table tbody,
+            .table tr,
+            .table td {
+                display: block;
+                width: 100%;
+            }
+
+            .table tr {
+                border: 1px solid #ddd;
+                margin-bottom: 15px;
+                padding: 15px;
+                border-radius: 8px;
+                background-color: #f8f9fa;
+            }
+
+            .table td {
+                border: none;
+                padding: 8px 0;
+                text-align: left;
+                position: relative;
+                padding-left: 50%;
+            }
+
+            .table td:before {
+                content: attr(data-label) ": ";
+                font-weight: bold;
+                position: absolute;
+                left: 6px;
+                width: 45%;
+                text-align: left;
+                color: #495057;
+            }
+
+            .table td:last-child {
+                padding-left: 0;
+            }
+
+            .table td:last-child:before {
+                display: none;
+            }
+        }
+    </style>
 @endsection

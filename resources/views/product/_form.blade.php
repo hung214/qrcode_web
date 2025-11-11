@@ -22,6 +22,11 @@
                 <input type="text" class="form-control" id="type" name="type"
                     value="{{ $product->type ?? old('type') }}" required>
             </div>
+            <div class="mb-3">
+                <label for="specifications" class="form-label">Specifications</label>
+                <input type="text" class="form-control" id="specifications" name="specifications"
+                    value="{{ $product->specifications ?? old('specifications') }}" required>
+            </div>
 
             {{-- 可選欄位，如果要啟用可以取消註解 --}}
             {{--

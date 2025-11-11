@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('code')->comment('產品代碼'); // 產品代碼
             $table->string('name')->comment('產品名稱'); // 產品名稱
             $table->string('type')->comment('產品類別'); // 類別
-            $table->date('date')->comment('日期'); // 日期
+            $table->date('get_date')->comment('日期'); // 日期
             $table->integer('use_times')->nullable()->default(0)->comment('使用次數'); // 使用次數
             $table->timestamps(); // created_at & updated_at
         });

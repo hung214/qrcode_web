@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('scans', function (Blueprint $table) {
-            $table->dropUnique(['code']);
+        Schema::table('products', function (Blueprint $table) {
+            $table->text('specifications')->nullable()->change();
         });
     }
 
@@ -21,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('scans', function (Blueprint $table) {
-            $table->unique('code');
+        Schema::table('products', function (Blueprint $table) {
+            $table->integer('specifications')->nullable()->default(0)->change();
         });
     }
 };

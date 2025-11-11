@@ -12,9 +12,9 @@ class Scan extends Model
         'code',
         'name',
         'type',
-        'date',
+        'get_date',
         'use_times',
     ];
 
-    protected $dates = ['date'];
+    protected $dates = ['get_date'];
 }

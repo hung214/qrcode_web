@@ -41,26 +41,26 @@ class ScanController extends Controller
         $today = now()->format('Y-m-d');
 
         // 如果產品類型是 mod，檢查今天是否已經有記錄
-        // if ($product->type === 'mod') {
-        //     $existingScan = Scan::where('code', $request->code)
-        //                        ->where('date', $today)
-        //                        ->first();
+        if ($product->type === 'mod') {
+            $existingScan = Scan::where('code', $request->code)
+                               ->where('get_date', $today)
+                               ->first();
 
-        //     if ($existingScan) {
-        //         return response()->json([
-        //             'success' => true,
-        //             'message' => '今日已掃描過此 MOD 產品'
-        //         ]);
-        //     }
-        // }
+            if ($existingScan) {
+                return response()->json([
+                    'success' => true,
+                    'message' => '今日已掃描過此 MOD 產品'
+                ]);
+            }
+        }
 
         // 創建新的掃描記錄
         $scan=Scan::create([
             'code' => $product->code,
             'name' => $product->name,
             'type' => $product->type,
-            'date' => $today,
-            'use_times' => 1
+            'get_date' => $today
+            // 'use_times' => 1
         ]);
         if($scan['type']=='mod'){
             $scan['count']=Scan::where(['code' => $request->code])->count();

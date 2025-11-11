@@ -26,6 +26,8 @@ class ProductController extends Controller
         $request->validate([
             'code' => 'required|unique:products,code',
             'name' => 'required',
+            'type' => 'required',
+            'specifications' => '|string|max:1000',
             // 'date' => 'required|date',
             // 'use_times' => '|integer|min:0',
         ]);
@@ -47,6 +49,8 @@ class ProductController extends Controller
         $request->validate([
             'code' => 'required|unique:products,code,' . $product->id,
             'name' => 'required',
+            'type' => 'required',
+            'specifications' => 'required|string|max:1000',
             // 'date' => 'required|date',
             // 'use_times' => 'required|integer|min:0',
         ]);

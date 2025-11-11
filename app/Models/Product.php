@@ -12,7 +12,7 @@ class Product extends Model
         'code',
         'name',
         'type',
-        'date',
-        'use_times',
+        'get_date',
+        'specifications',
     ];
 }

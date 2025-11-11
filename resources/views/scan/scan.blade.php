@@ -6,48 +6,81 @@
     <style>
         /* 訊息提示樣式 */
         #message {
-            width: 300px;
+            max-width: 400px;
+            width: 100%;
             margin-top: 10px;
-            padding: 8px 12px;
-            border-radius: 5px;
+            padding: 12px 16px;
+            border-radius: 8px;
             display: none;
             color: #fff;
             font-weight: bold;
-            /* position: fixed;
-                    top: 20px;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    padding: 10px 20px;
-                    border-radius: 5px;
-                    display: none;
-                    color: #fff;
-                    font-weight: bold; */
-        }
-        #get_message {
-            /* width: 300px; */
-            margin-top: 10px;
-            padding: 8px 12px;
-            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
         }
 
         /* 全局修改 placeholder 樣式 */
         .form-control::placeholder {
             color: #a3aab1;
-            /* Bootstrap 的 text-muted 灰色 */
             opacity: 1;
-            /* 確保 Safari、Firefox 不會半透明 */
         }
 
         #message.success {
-            background-color: #4CAF50;
+            background-color: #28a745;
         }
 
-        /* 成功綠色 */
         #message.error {
-            background-color: #f44336;
+            background-color: #dc3545;
         }
 
-        /* 錯誤紅色 */
+        /* Mobile-specific styles for scan page */
+        @media (max-width: 768px) {
+            .table-responsive .table {
+                font-size: 14px;
+            }
+
+            .table thead {
+                display: none;
+            }
+
+            .table tbody,
+            .table tr,
+            .table td {
+                display: block;
+                width: 100%;
+            }
+
+            .table tr {
+                border: 1px solid #dee2e6;
+                margin-bottom: 15px;
+                padding: 15px;
+                border-radius: 8px;
+                background-color: #f8f9fa;
+            }
+
+            .table td {
+                border: none;
+                padding: 8px 0;
+                text-align: left;
+                position: relative;
+                padding-left: 50%;
+            }
+
+            .table td:before {
+                content: attr(data-label) ": ";
+                font-weight: bold;
+                position: absolute;
+                left: 6px;
+                width: 45%;
+                text-align: left;
+                color: #495057;
+            }
+
+            .table td:nth-child(1):before { content: "編號: "; }
+            .table td:nth-child(2):before { content: "商品編碼: "; }
+            .table td:nth-child(3):before { content: "商品名稱: "; }
+            .table td:nth-child(4):before { content: "商品類型: "; }
+            .table td:nth-child(5):before { content: "總領取次數: "; }
+        }
     </style>
     <script>
         window.onload = function() {
@@ -111,31 +144,35 @@
             });
         };
     </script>
-    <p>
-    <div class="text-center">
-        <h2>掃描條碼</h2>
+    <div class="container-fluid">
+        <div class="text-center mb-4">
+            <h2>掃描條碼</h2>
+        </div>
 
         <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-4">
-                <input type="text" id="barcode" class="form-control" placeholder="請掃描條碼" autocomplete="off">
-                <div class="d-flex justify-content-center">
-                    <div id="message"></div>
+            <div class="col-12 col-lg-8">
+                <div class="mb-4">
+                    <input type="text" id="barcode" class="form-control form-control-lg" placeholder="請掃描條碼或手動輸入" autocomplete="off">
+                    <div class="d-flex justify-content-center mt-3">
+                        <div id="message"></div>
+                    </div>
                 </div>
-                    <table class="table table-striped">
-                        <thead>
-                        <tr>
-                            <th class="col-1">編號</th>
-                            <th>商品編碼</th>
-                            <th>商品名稱</th>
-                            <th>商品類型</th>
-                            <th>總領取次數</th>
-                        </tr>
-                    </thead>
-                        <tbody id="get_message">
 
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>編號</th>
+                                <th>商品編碼</th>
+                                <th>商品名稱</th>
+                                <th>商品類型</th>
+                                <th>總領取次數</th>
+                            </tr>
+                        </thead>
+                        <tbody id="get_message">
                         </tbody>
                     </table>
-
+                </div>
             </div>
         </div>
     </div>
